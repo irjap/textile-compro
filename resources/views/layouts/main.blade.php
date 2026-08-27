@@ -8,6 +8,9 @@
     <title>@yield('title', 'TEXFORGE - ' . __('PRECISION TEXTILE & GARMENT MANUFACTURING'))</title>
     <meta name="description" content="@yield('meta_description', __('Vertically integrated garment and textile production delivering certified quality for global enterprises and dynamic clothing brands.'))">
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
