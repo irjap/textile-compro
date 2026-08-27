@@ -1,0 +1,40 @@
+// Trisula-inspired High-End Minimalist & Monochrome Design System
+// Dominance: Pure White (#FFFFFF), Deep Black / Charcoal (#111111), Slate Navy (#0F172A), Platinum Silver (#E2E8F0)
+
+$pure-white: #FFFFFF;
+$off-white: #F9FAFB;
+$charcoal-black: #111827;
+$slate-navy: #0F172A;
+$silver-gray: #E5E7EB;
+$muted-gray: #6B7280;
+$dark-surface: #18181B;
+
+// Bootstrap Theme Color Overrides
+$primary: $charcoal-black;
+$secondary: $muted-gray;
+$dark: $charcoal-black;
+$light: $off-white;
+$body-bg: $pure-white;
+$body-color: #1F2937;
+
+// Typography
+$font-family-sans-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$headings-font-family: 'Plus Jakarta Sans', sans-serif;
+$headings-font-weight: 700;
+$headings-color: $charcoal-black;
+$font-size-base: 0.975rem;
+$line-height-base: 1.7;
+
+// Border & Radius (Ultra-clean, subtle)
+$border-radius: 0.25rem;
+$border-radius-sm: 0.2rem;
+$border-radius-lg: 0.5rem;
+$border-radius-xl: 0.75rem;
+$border-color: #E5E7EB;
+
+// Buttons & Forms
+$btn-border-radius: 0.25rem;
+$btn-focus-box-shadow: none;
+$input-border-color: #D1D5DB;
+$input-focus-border-color: #111827;
+$input-focus-box-shadow: 0 0 0 0.15rem rgba(17, 24, 39, 0.1);
