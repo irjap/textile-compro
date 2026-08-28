@@ -96,9 +96,9 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="company" class="form-label small text-uppercase fw-bold">{{ __('Company / Brand') }}</label>
-                                <input type="text" class="form-control rounded-1 @error('company') is-invalid @enderror" id="company" name="company" value="{{ old('company') }}" placeholder="Organization name">
-                                @error('company')
+                                <label for="company_name" class="form-label small text-uppercase fw-bold">{{ __('Company / Brand') }}</label>
+                                <input type="text" class="form-control rounded-1 @error('company_name') is-invalid @enderror" id="company_name" name="company_name" value="{{ old('company_name', old('company')) }}" placeholder="Organization name">
+                                @error('company_name')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
@@ -120,16 +120,19 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="service_type" class="form-label small text-uppercase fw-bold">{{ __('Service Category *') }}</label>
-                                <select class="form-select rounded-1 @error('service_type') is-invalid @enderror" id="service_type" name="service_type" required>
-                                    <option value="" disabled {{ !old('service_type') && !request('service') ? 'selected' : '' }}>{{ __('Select category...') }}</option>
-                                    <option value="Corporate & Office Uniforms" {{ old('service_type') == 'Corporate & Office Uniforms' || request('service') == 'corporate' ? 'selected' : '' }}>{{ __('Corporate Uniforms & Suiting') }}</option>
-                                    <option value="Mining & Safety Wearpacks" {{ old('service_type') == 'Mining & Safety Wearpacks' ? 'selected' : '' }}>{{ __('Flame-Retardant Safety Wearpacks') }}</option>
-                                    <option value="Brand Maklon (Oversized Tees & Hoodies)" {{ old('service_type') == 'Brand Maklon (Oversized Tees & Hoodies)' || request('service') == 'brand' ? 'selected' : '' }}>{{ __('Brand OEM / ODM Apparel') }}</option>
-                                    <option value="Medical & Hospital Scrubs" {{ old('service_type') == 'Medical & Hospital Scrubs' ? 'selected' : '' }}>{{ __('Medical & Hospital Attire') }}</option>
-                                    <option value="Hospitality & F&B Attire" {{ old('service_type') == 'Hospitality & F&B Attire' ? 'selected' : '' }}>{{ __('Hospitality & F&B Apparel') }}</option>
-                                    <option value="Custom Fabric & Other" {{ old('service_type') == 'Custom Fabric & Other' ? 'selected' : '' }}>{{ __('Other Custom Textiles') }}</option>
+                                <label for="order_category" class="form-label small text-uppercase fw-bold">{{ __('Service Category *') }}</label>
+                                <select class="form-select rounded-1 @error('order_category') is-invalid @enderror" id="order_category" name="order_category" required>
+                                    <option value="" disabled {{ !old('order_category') && !old('service_type') && !request('service') ? 'selected' : '' }}>{{ __('Select category...') }}</option>
+                                    <option value="Corporate & Office Uniforms" {{ old('order_category') == 'Corporate & Office Uniforms' || old('service_type') == 'Corporate & Office Uniforms' || request('service') == 'corporate' ? 'selected' : '' }}>{{ __('Corporate Uniforms & Suiting') }}</option>
+                                    <option value="Mining & Safety Wearpacks" {{ old('order_category') == 'Mining & Safety Wearpacks' || old('service_type') == 'Mining & Safety Wearpacks' ? 'selected' : '' }}>{{ __('Flame-Retardant Safety Wearpacks') }}</option>
+                                    <option value="Brand Maklon (Oversized Tees & Hoodies)" {{ old('order_category') == 'Brand Maklon (Oversized Tees & Hoodies)' || old('service_type') == 'Brand Maklon (Oversized Tees & Hoodies)' || request('service') == 'brand' ? 'selected' : '' }}>{{ __('Brand OEM / ODM Apparel') }}</option>
+                                    <option value="Medical & Hospital Scrubs" {{ old('order_category') == 'Medical & Hospital Scrubs' || old('service_type') == 'Medical & Hospital Scrubs' ? 'selected' : '' }}>{{ __('Medical & Hospital Attire') }}</option>
+                                    <option value="Hospitality & F&B Attire" {{ old('order_category') == 'Hospitality & F&B Attire' || old('service_type') == 'Hospitality & F&B Attire' ? 'selected' : '' }}>{{ __('Hospitality & F&B Apparel') }}</option>
+                                    <option value="Custom Fabric & Other" {{ old('order_category') == 'Custom Fabric & Other' || old('service_type') == 'Custom Fabric & Other' ? 'selected' : '' }}>{{ __('Other Custom Textiles') }}</option>
                                 </select>
+                                @error('order_category')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
 
                             <div class="col-md-6">

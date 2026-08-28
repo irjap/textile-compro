@@ -38,16 +38,16 @@
     <!-- Statistic Cards Row -->
     <div class="row">
         <div class="col-lg-3 col-6">
-            <div class="small-box bg-info">
+            <div class="small-box bg-danger">
                 <div class="inner">
-                    <h3>{{ $settings['capacity_monthly'] ?? '750.000' }}</h3>
-                    <p>Kapasitas Pcs / Bulan</p>
+                    <h3>{{ $inquiryCount }}</h3>
+                    <p>{{ $pendingInquiryCount }} Menunggu Review</p>
                 </div>
                 <div class="icon">
-                    <i class="fas fa-industry"></i>
+                    <i class="fas fa-envelope-open-text"></i>
                 </div>
-                <a href="{{ route('admin.settings.index') }}" class="small-box-footer">
-                    Ubah Data <i class="fas fa-arrow-circle-right"></i>
+                <a href="{{ route('admin.inquiries.index') }}" class="small-box-footer">
+                    Kelola Penawaran <i class="fas fa-arrow-circle-right"></i>
                 </a>
             </div>
         </div>
@@ -85,15 +85,67 @@
         <div class="col-lg-3 col-6">
             <div class="small-box bg-dark">
                 <div class="inner">
-                    <h3>{{ $settings['experience_years'] ?? '18+' }} Thn</h3>
-                    <p>Pengalaman Industri</p>
+                    <h3>{{ $settings['capacity_monthly'] ?? '750.000' }}</h3>
+                    <p>Kapasitas Pcs / Bulan</p>
                 </div>
                 <div class="icon">
-                    <i class="fas fa-award"></i>
+                    <i class="fas fa-industry"></i>
                 </div>
                 <a href="{{ route('admin.settings.index') }}" class="small-box-footer">
                     Pengaturan Profil <i class="fas fa-arrow-circle-right"></i>
                 </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Inquiries Section -->
+    <div class="card card-outline card-danger shadow-sm mb-4">
+        <div class="card-header">
+            <h3 class="card-title font-weight-bold">
+                <i class="fas fa-inbox mr-1"></i> Permintaan Penawaran (Inquiries) Terbaru
+            </h3>
+            <div class="card-tools">
+                <a href="{{ route('admin.inquiries.index') }}" class="btn btn-sm btn-danger">
+                    <i class="fas fa-list mr-1"></i> Lihat Semua Inquiries ({{ $inquiryCount }})
+                </a>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>Pemohon</th>
+                            <th>Perusahaan / Brand</th>
+                            <th>Kategori Kebutuhan</th>
+                            <th>Kontak</th>
+                            <th>Status</th>
+                            <th>Waktu Masuk</th>
+                            <th class="text-right">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($recentInquiries as $inquiry)
+                            <tr>
+                                <td class="font-weight-bold text-dark">{{ $inquiry->name }}</td>
+                                <td>{{ $inquiry->company_name ?: '-' }}</td>
+                                <td><span class="badge badge-light border text-dark">{{ $inquiry->order_category }}</span></td>
+                                <td><small class="text-muted">{{ $inquiry->email }} | {{ $inquiry->phone }}</small></td>
+                                <td><span class="badge {{ $inquiry->status_badge_class }}">{{ $inquiry->status_label }}</span></td>
+                                <td><small class="text-muted">{{ $inquiry->created_at->diffForHumans() }}</small></td>
+                                <td class="text-right">
+                                    <a href="{{ route('admin.inquiries.show', $inquiry) }}" class="btn btn-xs btn-info">
+                                        <i class="fas fa-eye mr-1"></i> Detail
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">Belum ada permintaan penawaran masuk.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

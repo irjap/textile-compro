@@ -311,6 +311,13 @@ return [
             'route' => 'admin.dashboard',
             'icon' => 'fas fa-fw fa-tachometer-alt',
         ],
+        ['header' => 'LAYANAN & PENAWARAN'],
+        [
+            'text' => 'Permintaan Penawaran',
+            'route' => 'admin.inquiries.index',
+            'icon' => 'fas fa-fw fa-envelope-open-text',
+            'active' => ['admin/inquiries*'],
+        ],
         ['header' => 'MANAJEMEN KONTEN'],
         [
             'text' => 'Portofolio Manufaktur',
